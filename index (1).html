@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подход</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f6a5d0;--k:#000;--w:#fff;--g:#f2f2f2;--mute:#9a9a9a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--k);color:var(--w);font:15px/1.45 Montserrat,system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:20px 14px 130px}
+h1,.os{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase}
+h1{color:var(--pink);font-size:46px;line-height:1;margin:0 0 14px;letter-spacing:.01em}
+.sc{font-family:'Marck Script',cursive;text-transform:none;font-weight:400;color:var(--w);font-size:32px;display:inline-block;transform:rotate(-5deg) translate(-6px,-10px)}
+button,input,textarea{font:inherit;color:#111;border:2px solid var(--pink);border-radius:24px;background:var(--w);padding:8px 16px;min-height:44px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--w);outline-offset:2px}
+input,textarea{width:100%;min-width:0}
+textarea{border-radius:16px;min-height:96px;resize:vertical}
+.mute{color:var(--mute);font-size:13px;margin:4px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chip{white-space:nowrap}
+.sel,.main{background:var(--pink);font-weight:600}
+.search{margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+.tile,article,.panel{background:var(--w);color:#111;border-radius:6px;overflow:hidden}
+article{margin:0 0 10px;padding:12px;display:flex;gap:12px;flex-wrap:wrap}
+.tile{display:flex;flex-direction:column}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}.pair img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--g);display:block}.info{display:flex;gap:12px;padding:10px;align-items:flex-start}.info>div{flex:1;min-width:0}.map{width:132px;flex:none;background:var(--g);border-radius:6px}.map *{fill:#cfcfcf}.map .p *{fill:#e5383b}.map .s *{fill:var(--pink)}.work{font-size:12px;color:#555;margin:0 0 8px}.info .nm{padding:6px 0 2px}.info .bar{display:inline-block;border-radius:10px}
+.bar{background:var(--pink);font-size:11px;font-weight:600;padding:2px 10px}
+.nm{font-weight:600;padding:8px 10px 6px;flex:1}
+.tile button{min-height:38px;font-size:13px;padding:4px 14px}
+.tile .on{background:var(--pink);font-weight:600}
+.more{grid-column:1/-1}
+.ring{display:block;margin:6px auto 14px;width:min(70vw,260px);aspect-ratio:1;border-radius:50%;border:0;padding:0;position:relative;min-height:0;color:var(--w);background:conic-gradient(var(--pink) calc(var(--p,0)*1%),#2a2a2a 0)}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--k)}
+.ring span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:2px}
+#tm{font:700 60px/1 Oswald,sans-serif}
+.ring i{font:400 24px "Marck Script",cursive;color:var(--pink)}
+.ring small{font-size:12px;color:var(--mute)}
+.thumb{width:84px;height:84px;object-fit:cover;border-radius:4px;background:var(--g)}
+article .body{flex:1;min-width:0}
+article .nm{padding:0 0 4px}
+.big{font:700 24px/1.2 Oswald,sans-serif}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+label{font-size:12px;color:#666;display:block}
+.grid3 input{font:700 22px Oswald,sans-serif;text-align:center;padding:4px;background:var(--g);border-color:var(--g)}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sets button{width:44px;height:44px;border-radius:50%;padding:0}
+.done{background:var(--pink);font-weight:700}
+.quiet{border:0;background:none;color:var(--mute);font-size:13px;padding:0}
+article .quiet{color:#666}
+.note{border-left:3px solid var(--pink);padding-left:10px;white-space:pre-wrap}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 96px 1fr;align-items:end;background:var(--k);border-top:2px solid var(--pink);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{border:0;border-radius:0;background:none;color:var(--w);font:500 18px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;min-height:60px}
+nav button.on{color:var(--pink)}
+nav .mid{width:86px;height:86px;border-radius:50%;margin:-32px auto 6px;background:var(--pink);color:#000;border:5px solid var(--k);box-shadow:0 0 0 2px var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;letter-spacing:0;text-transform:none}
+nav .mid.on{background:var(--w);color:#000}
+.mid b{font:700 22px/1 Oswald,sans-serif}
+.mid i{font:400 13px 'Marck Script',cursive;margin-top:2px}
+</style>
+</head>
+<body>
+<main><div id="view"></div><p id="note" class="mute">Загрузка…</p></main>
+<nav><button data-t="cat">Каталог</button><button data-t="wk" class="mid"><b id="nt">00:00</b><i>тренировка</i></button><button data-t="pr">Программа</button></nav>
+<script>
+const DB=[["Грудь","Barbell_Bench_Press_-_Medium_Grip","Жим штанги лёжа",["chest"],["shoulders","triceps"]],["Грудь","Dumbbell_Bench_Press","Жим гантелей лёжа",["chest"],["shoulders","triceps"]],["Грудь","Barbell_Incline_Bench_Press_-_Medium_Grip","Жим штанги на наклонной скамье",["chest"],["shoulders","triceps"]],["Грудь","Incline_Dumbbell_Press","Жим гантелей на наклонной скамье",["chest"],["shoulders","triceps"]],["Грудь","Decline_Barbell_Bench_Press","Жим штанги на скамье с наклоном вниз",["chest"],["shoulders","triceps"]],["Грудь","Decline_Dumbbell_Bench_Press","Жим гантелей на скамье с наклоном вниз",["chest"],["shoulders","triceps"]],["Грудь","Smith_Machine_Bench_Press","Жим лёжа в тренажёре Смита",["chest"],["shoulders","triceps"]],["Грудь","Machine_Bench_Press","Жим от груди в тренажёре",["chest"],["shoulders","triceps"]],["Грудь","Cable_Chest_Press","Жим на блоке",["chest"],["shoulders","triceps"]],["Грудь","Dumbbell_Flyes","Разводка гантелей лёжа",["chest"],[]],["Грудь","Incline_Dumbbell_Flyes","Разводка гантелей на наклонной скамье",["chest"],["shoulders"]],["Грудь","Cable_Crossover","Сведение рук в кроссовере",["chest"],["shoulders"]],["Грудь","Low_Cable_Crossover","Сведение рук в кроссовере снизу",["chest"],["shoulders"]],["Грудь","Butterfly","Сведение рук в тренажёре «бабочка»",["chest"],[]],["Грудь","Straight-Arm_Dumbbell_Pullover","Пуловер с гантелью",["chest"],["lats","shoulders","triceps"]],["Грудь","Pushups","Отжимания от пола",["chest"],["shoulders","triceps"]],["Грудь","Push-Up_Wide","Отжимания широким хватом",["chest"],["abdominals","shoulders","triceps"]],["Грудь","Incline_Push-Up","Отжимания с упором руками на возвышение",["chest"],["shoulders","triceps"]],["Грудь","Decline_Push-Up","Отжимания с упором ногами на возвышение",["chest"],["shoulders","triceps"]],["Грудь","Dips_-_Chest_Version","Отжимания на брусьях (грудь)",["chest"],["shoulders","triceps"]],["Спина","Pullups","Подтягивания",["lats"],["biceps","middle back"]],["Спина","Chin-Up","Подтягивания обратным хватом",["lats"],["biceps","forearms","middle back"]],["Спина","Wide-Grip_Lat_Pulldown","Тяга верхнего блока широким хватом",["lats"],["biceps","middle back","shoulders"]],["Спина","Close-Grip_Front_Lat_Pulldown","Тяга верхнего блока узким хватом",["lats"],["biceps","middle back","shoulders"]],["Спина","Underhand_Cable_Pulldowns","Тяга верхнего блока обратным хватом",["lats"],["biceps","middle back","shoulders"]],["Спина","V-Bar_Pulldown","Тяга верхнего блока V-рукоятью",["lats"],["biceps","middle back","shoulders"]],["Спина","Straight-Arm_Pulldown","Пуловер на блоке прямыми руками",["lats"],[]],["Спина","Bent_Over_Barbell_Row","Тяга штанги в наклоне",["middle back"],["biceps","lats","shoulders"]],["Спина","Reverse_Grip_Bent-Over_Rows","Тяга штанги в наклоне обратным хватом",["middle back"],["biceps","lats","shoulders"]],["Спина","One-Arm_Dumbbell_Row","Тяга гантели одной рукой",["middle back"],["biceps","lats","shoulders"]],["Спина","Bent_Over_Two-Dumbbell_Row","Тяга двух гантелей в наклоне",["middle back"],["biceps","lats","shoulders"]],["Спина","Seated_Cable_Rows","Тяга нижнего блока к поясу",["middle back"],["biceps","lats","shoulders"]],["Спина","T-Bar_Row_with_Handle","Тяга Т-грифа",["middle back"],["biceps","lats"]],["Спина","Leverage_High_Row","Тяга в рычажном тренажёре",["middle back"],["lats"]],["Спина","Smith_Machine_Bent_Over_Row","Тяга в тренажёре Смита",["middle back"],["biceps","lats","shoulders"]],["Спина","Barbell_Deadlift","Становая тяга",["lower back"],["calves","forearms","glutes","hamstrings","lats","middle back","quadriceps","traps"]],["Спина","Rack_Pulls","Тяга с плинтов",["lower back"],["forearms","glutes","hamstrings","traps"]],["Спина","Hyperextensions_With_No_Hyperextension_Bench","Гиперэкстензия",["lower back"],["glutes","hamstrings"]],["Спина","Superman","Супермен",["lower back"],["glutes","hamstrings"]],["Спина","Barbell_Shrug","Шраги со штангой",["traps"],[]],["Спина","Dumbbell_Shrug","Шраги с гантелями",["traps"],[]],["Ягодицы","Barbell_Hip_Thrust","Ягодичный мостик со штангой",["glutes"],["calves","hamstrings"]],["Ягодицы","Barbell_Glute_Bridge","Ягодичный мост со штангой лёжа",["glutes"],["calves","hamstrings"]],["Ягодицы","Butt_Lift_Bridge","Ягодичный мостик",["glutes"],["hamstrings"]],["Ягодицы","Single_Leg_Glute_Bridge","Ягодичный мостик на одной ноге",["glutes"],["hamstrings"]],["Ягодицы","Glute_Kickback","Отведение ноги назад на четвереньках",["glutes"],["hamstrings"]],["Ягодицы","One-Legged_Cable_Kickback","Отведение ноги назад на блоке",["glutes"],["hamstrings"]],["Ягодицы","Hip_Extension_with_Bands","Разгибание бедра с резинкой",["glutes"],["hamstrings"]],["Ягодицы","Hip_Lift_with_Band","Подъём таза с резинкой",["glutes"],["calves","hamstrings"]],["Ягодицы","Pull_Through","Тяга каната между ног",["glutes"],["hamstrings","lower back"]],["Ягодицы","Step-up_with_Knee_Raise","Зашагивание на платформу с подъёмом колена",["glutes"],["hamstrings","quadriceps"]],["Ягодицы","Dumbbell_Step_Ups","Зашагивания на платформу с гантелями",["quadriceps"],["calves","glutes","hamstrings"]],["Ягодицы","Romanian_Deadlift","Румынская тяга",["hamstrings"],["calves","glutes","lower back"]],["Ягодицы","Sumo_Deadlift","Становая тяга сумо",["hamstrings"],["adductors","forearms","glutes","lower back","middle back","quadriceps","traps"]],["Ягодицы","Reverse_Hyperextension","Обратная гиперэкстензия",["hamstrings"],["calves","glutes"]],["Ягодицы","Monster_Walk","Ходьба «монстр» с мини-бэндом",["abductors"],[]],["Ягодицы","Thigh_Abductor","Разведение ног в тренажёре",["abductors"],["glutes"]],["Ягодицы","Barbell_Lunge","Выпады со штангой",["quadriceps"],["calves","glutes","hamstrings"]],["Ягодицы","Barbell_Walking_Lunge","Выпады в ходьбе со штангой",["quadriceps"],["calves","glutes","hamstrings"]],["Ягодицы","Dumbbell_Rear_Lunge","Обратные выпады с гантелями",["quadriceps"],["calves","glutes","hamstrings"]],["Ягодицы","Kettlebell_One-Legged_Deadlift","Тяга на одной ноге с гирей",["hamstrings"],["glutes","lower back"]],["Ягодицы","Stiff-Legged_Dumbbell_Deadlift","Тяга на прямых ногах с гантелями",["hamstrings"],["glutes","lower back"]],["Ягодицы","Good_Morning","Наклоны со штангой «Доброе утро»",["hamstrings"],["abdominals","glutes","lower back"]],["Ноги","Barbell_Squat","Приседания со штангой",["quadriceps"],["calves","glutes","hamstrings","lower back"]],["Ноги","Barbell_Full_Squat","Глубокие приседания со штангой",["quadriceps"],["calves","glutes","hamstrings","lower back"]],["Ноги","Goblet_Squat","Кубковые приседания",["quadriceps"],["calves","glutes","hamstrings","shoulders"]],["Ноги","Bodyweight_Squat","Приседания с собственным весом",["quadriceps"],["glutes","hamstrings"]],["Ноги","Dumbbell_Squat","Приседания с гантелями",["quadriceps"],["calves","glutes","hamstrings","lower back"]],["Ноги","Smith_Machine_Squat","Приседания в тренажёре Смита",["quadriceps"],["calves","glutes","hamstrings","lower back"]],["Ноги","Hack_Squat","Гакк-приседания",["quadriceps"],["calves","glutes","hamstrings"]],["Ноги","Plie_Dumbbell_Squat","Плие-приседания с гантелью",["quadriceps"],["abdominals","calves","glutes","hamstrings"]],["Ноги","Box_Squat","Приседания на ящик",["quadriceps"],["adductors","calves","glutes","hamstrings","lower back"]],["Ноги","Split_Squat_with_Dumbbells","Сплит-приседания с гантелями",["quadriceps"],["glutes","hamstrings"]],["Ноги","Dumbbell_Lunges","Выпады с гантелями",["quadriceps"],["calves","glutes","hamstrings"]],["Ноги","Leg_Press","Жим ногами",["quadriceps"],["calves","glutes","hamstrings"]],["Ноги","Narrow_Stance_Leg_Press","Жим ногами узкой постановкой",["quadriceps"],["calves","glutes","hamstrings"]],["Ноги","Leg_Extensions","Разгибания ног в тренажёре",["quadriceps"],[]],["Ноги","Lying_Leg_Curls","Сгибания ног лёжа",["hamstrings"],[]],["Ноги","Seated_Leg_Curl","Сгибания ног сидя",["hamstrings"],[]],["Ноги","Standing_Leg_Curl","Сгибания ноги стоя",["hamstrings"],[]],["Ноги","Glute_Ham_Raise","Глют-хэм рейз",["hamstrings"],["calves","glutes"]],["Ноги","Stiff-Legged_Barbell_Deadlift","Становая тяга на прямых ногах",["hamstrings"],["glutes","lower back"]],["Ноги","Standing_Calf_Raises","Подъёмы на носки стоя",["calves"],[]],["Ноги","Seated_Calf_Raise","Подъёмы на носки сидя",["calves"],[]],["Ноги","Calf_Press_On_The_Leg_Press_Machine","Подъёмы на носки в тренажёре для жима ногами",["calves"],[]],["Ноги","Standing_Dumbbell_Calf_Raise","Подъёмы на носки с гантелями",["calves"],[]],["Ноги","Thigh_Adductor","Сведение ног в тренажёре",["adductors"],["glutes","hamstrings"]],["Ноги","Mountain_Climbers","Скалолаз",["quadriceps"],["chest","hamstrings","shoulders"]],["Ноги","Bench_Jump","Запрыгивания на скамью",["quadriceps"],["calves","glutes","hamstrings"]],["Ноги","Freehand_Jump_Squat","Прыжки из приседа",["quadriceps"],["calves","glutes","hamstrings"]],["Плечи","Barbell_Shoulder_Press","Жим штанги стоя",["shoulders"],["chest","triceps"]],["Плечи","Dumbbell_Shoulder_Press","Жим гантелей сидя",["shoulders"],["triceps"]],["Плечи","Arnold_Dumbbell_Press","Жим Арнольда",["shoulders"],["triceps"]],["Плечи","Machine_Shoulder_Military_Press","Жим в тренажёре на плечи",["shoulders"],["triceps"]],["Плечи","Side_Lateral_Raise","Махи гантелями в стороны",["shoulders"],[]],["Плечи","One-Arm_Side_Laterals","Махи одной гантелью в сторону",["shoulders"],[]],["Плечи","Lateral_Raise_-_With_Bands","Махи с резинкой в стороны",["shoulders"],[]],["Плечи","Front_Dumbbell_Raise","Подъём гантелей перед собой",["shoulders"],[]],["Плечи","Front_Cable_Raise","Подъём рукояти перед собой на блоке",["shoulders"],[]],["Плечи","Reverse_Flyes","Разведение гантелей в наклоне",["shoulders"],[]],["Плечи","Cable_Rear_Delt_Fly","Обратные разведения на блоке",["shoulders"],[]],["Плечи","Face_Pull","Тяга каната к лицу",["shoulders"],["middle back"]],["Плечи","Standing_Dumbbell_Upright_Row","Протяжка с гантелями",["traps"],["biceps","shoulders"]],["Плечи","Upright_Cable_Row","Протяжка на блоке",["traps"],["shoulders"]],["Плечи","Cuban_Press","Кубинский жим",["shoulders"],["traps"]],["Плечи","Band_Pull_Apart","Разведение резинки перед собой",["shoulders"],["middle back","traps"]],["Руки","Barbell_Curl","Подъём штанги на бицепс",["biceps"],["forearms"]],["Руки","EZ-Bar_Curl","Подъём EZ-штанги на бицепс",["biceps"],[]],["Руки","Dumbbell_Bicep_Curl","Сгибания рук с гантелями",["biceps"],["forearms"]],["Руки","Hammer_Curls","Молотки с гантелями",["biceps"],[]],["Руки","Incline_Dumbbell_Curl","Сгибания рук на наклонной скамье",["biceps"],[]],["Руки","Preacher_Curl","Сгибания рук на скамье Скотта",["biceps"],[]],["Руки","Concentration_Curls","Концентрированный подъём на бицепс",["biceps"],["forearms"]],["Руки","Standing_Biceps_Cable_Curl","Сгибания рук на блоке стоя",["biceps"],[]],["Руки","Cable_Hammer_Curls_-_Rope_Attachment","Молотки на блоке с канатом",["biceps"],[]],["Руки","Spider_Curl","Паук-подъём на бицепс",["biceps"],[]],["Руки","Zottman_Curl","Сгибания Зоттмана",["biceps"],["forearms"]],["Руки","Reverse_Barbell_Curl","Обратные сгибания со штангой",["biceps"],["forearms"]],["Руки","Machine_Bicep_Curl","Сгибания рук в тренажёре",["biceps"],[]],["Руки","Triceps_Pushdown","Разгибания рук на блоке",["triceps"],[]],["Руки","Triceps_Pushdown_-_Rope_Attachment","Разгибания рук на блоке с канатом",["triceps"],[]],["Руки","Reverse_Grip_Triceps_Pushdown","Разгибания рук на блоке обратным хватом",["triceps"],[]],["Руки","EZ-Bar_Skullcrusher","Французский жим лёжа",["triceps"],["forearms"]],["Руки","Standing_Overhead_Barbell_Triceps_Extension","Французский жим стоя",["triceps"],["shoulders"]],["Руки","Seated_Triceps_Press","Французский жим сидя",["triceps"],[]],["Руки","Triceps_Overhead_Extension_with_Rope","Разгибания каната над головой",["triceps"],[]],["Руки","Tricep_Dumbbell_Kickback","Разгибания руки с гантелью в наклоне",["triceps"],[]],["Руки","Close-Grip_Barbell_Bench_Press","Жим штанги узким хватом",["triceps"],["chest","shoulders"]],["Руки","Bench_Dips","Обратные отжимания от скамьи",["triceps"],["chest","shoulders"]],["Руки","Dips_-_Triceps_Version","Отжимания на брусьях (трицепс)",["triceps"],["chest","shoulders"]],["Руки","Machine_Triceps_Extension","Разгибания рук в тренажёре",["triceps"],[]],["Руки","Palms-Up_Barbell_Wrist_Curl_Over_A_Bench","Сгибания кистей со штангой",["forearms"],[]],["Руки","Palms-Down_Wrist_Curl_Over_A_Bench","Разгибания кистей со штангой",["forearms"],[]],["Пресс","Crunches","Скручивания",["abdominals"],[]],["Пресс","Cable_Crunch","Скручивания на блоке",["abdominals"],[]],["Пресс","Decline_Crunch","Скручивания на наклонной скамье",["abdominals"],[]],["Пресс","Reverse_Crunch","Обратные скручивания",["abdominals"],[]],["Пресс","Oblique_Crunches","Боковые скручивания",["abdominals"],[]],["Пресс","Russian_Twist","Русские скручивания",["abdominals"],["lower back"]],["Пресс","Plank","Планка",["abdominals"],[]],["Пресс","Side_Bridge","Боковая планка",["abdominals"],["shoulders"]],["Пресс","Dead_Bug","Упражнение «мёртвый жук»",["abdominals"],[]],["Пресс","Flat_Bench_Lying_Leg_Raise","Подъёмы ног лёжа на скамье",["abdominals"],[]],["Пресс","Hanging_Leg_Raise","Подъёмы ног в висе",["abdominals"],[]],["Пресс","Sit-Up","Подъёмы корпуса",["abdominals"],[]],["Пресс","Barbell_Ab_Rollout","Ролик для пресса со штангой",["abdominals"],["lower back","shoulders"]],["Пресс","Ab_Crunch_Machine","Скручивания в тренажёре",["abdominals"],[]],["Пресс","Pallof_Press","Жим Паллофа",["abdominals"],["chest","shoulders","triceps"]],["Пресс","Standing_Cable_Wood_Chop","Дровосек на блоке",["abdominals"],["shoulders"]],["Пресс","Scissor_Kick","Ножницы",["abdominals"],[]],["Пресс","Air_Bike","Велосипед",["abdominals"],[]],["Пресс","Dumbbell_Side_Bend","Наклоны с гантелью в стороны",["abdominals"],[]],["Пресс","Cocoons","Подъём ног и корпуса «кокон»",["abdominals"],[]]];
+const IMG='https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@1970b4a8326c2e2f65d289aca7f9b7420fddf48e/exercises/';
+const CATS=[...new Set(DB.map(x=>x[0]))];
+const norm=t=>t.toLowerCase().replace(/ё/g,'е').trim();
+const tg=window.Telegram&&Telegram.WebApp, inTg=tg&&tg.initData;
+const cloud=inTg&&tg.isVersionAtLeast('6.9')?tg.CloudStorage:null;
+if(inTg){tg.ready();tg.expand();try{tg.setHeaderColor('#000000');tg.setBackgroundColor('#000000')}catch(e){}}
+let s={cur:0,today:0,days:[1,2,3].map(i=>({name:'День '+i,list:[],notes:''}))};
+let ui={tab:'wk',f:'Все',q:'',n:30},T={ms:0,t0:0,run:false},canSave=false;
+const elapsed=()=>T.ms+(T.run?Date.now()-T.t0:0);
+const fmt=ms=>{const t=Math.floor(ms/1000),p=n=>String(n).padStart(2,'0');return(t>=3600?Math.floor(t/3600)+':':'')+p(Math.floor(t/60)%60)+':'+p(t%60)};
+const pct=()=>(elapsed()/1000%60)/60*100;
+setInterval(()=>{const t=fmt(elapsed());nt.textContent=t;const e=document.getElementById('tm');if(e){e.textContent=t;e.closest('.ring').style.setProperty('--p',pct())}},500);
+const call=(m,...a)=>new Promise((ok,no)=>cloud[m](...a,(err,r)=>err?no(err):ok(r)));
+async function load(){
+ try{let raw;
+  if(cloud){const n=+await call('getItem','n');if(n){const k=Array.from({length:n},(_,i)=>'g'+i),r=await call('getItems',k);raw=k.map(x=>r[x]).join('')}}
+  else raw=localStorage.getItem('gym');
+  const v=raw&&JSON.parse(raw);
+  if(v&&Array.isArray(v.days)&&v.days.length){s=v;v.days.forEach(d=>{d.list=(d.list||[]).filter(x=>x.id);d.notes=d.notes||''});s.cur=Math.min(+v.cur||0,v.days.length-1);s.today=Math.min(+v.today||0,v.days.length-1)}
+  canSave=true;note.textContent=cloud?'Данные сохраняются в облаке Telegram.':'Данные сохраняются в этом браузере.';
+ }catch(e){note.textContent='Не удалось загрузить данные. Закройте и откройте приложение снова.'}
+ draw();
+}
+async function save(){
+ if(!canSave)return;const raw=JSON.stringify(s);
+ try{if(!cloud){localStorage.setItem('gym',raw);return}
+  const p=raw.match(/[\s\S]{1,4000}/g);
+  await Promise.all([...p.map((x,i)=>call('setItem','g'+i,x)),call('setItem','n',String(p.length))]);
+ }catch(e){note.textContent='Не удалось сохранить. Проверьте интернет и повторите изменение.'}
+}
+const el=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};
+const u=(text,fn,cls='')=>el('button',{textContent:text,className:cls,onclick:()=>{fn();draw()}});
+const btn=(text,fn,cls='')=>u(text,()=>{fn();save()},cls);
+const sure=(text,fn)=>{const b=el('button',{textContent:text,className:'quiet'});b.onclick=()=>{if(b.dataset.ok){fn();save();draw()}else{b.dataset.ok=1;b.textContent='Нажмите ещё раз для удаления'}};return b};
+const chips=(key,extra)=>el('div',{className:'chips'},...s.days.map((d,i)=>btn(d.name||'—',()=>s[key]=i,'chip'+(i===s[key]?' sel':''))),...(extra?[extra]:[]));
+const h1=(t,sc)=>el('h1',{},t+' ',el('span',{className:'sc',textContent:sc}));
+const E=(x,y,a,b)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
+const P=(x,y,a,b)=>E(x,y,a,b)+E(100-x,y,a,b);
+const BASE='<circle cx="50" cy="9" r="7"/><rect x="46" y="15" width="8" height="5"/><path d="M30 21h40l-3 22-3 22 3 8H33l3-8-3-22z"/><rect x="20" y="23" width="10" height="28" rx="5"/><rect x="70" y="23" width="10" height="28" rx="5"/><rect x="18" y="50" width="9" height="28" rx="4.5"/><rect x="73" y="50" width="9" height="28" rx="4.5"/><rect x="35" y="72" width="14" height="30" rx="6"/><rect x="51" y="72" width="14" height="30" rx="6"/><rect x="36" y="100" width="11" height="19" rx="5"/><rect x="53" y="100" width="11" height="19" rx="5"/>';
+const F={chest:P(42,33,8,6),shoulders:P(30,27,6,6),biceps:P(25,38,3.5,9),forearms:P(23,63,3.5,10),abdominals:'<rect x="43" y="44" width="14" height="22" rx="5"/>',quadriceps:P(42,86,6,13),adductors:P(48,82,2.2,8),abductors:P(35,80,2.5,8),calves:P(41.5,109,3.5,8),traps:P(44,22,5,2.5)};
+const B={traps:'<polygon points="50,17 36,26 50,43 64,26"/>',shoulders:P(30,27,6,6),lats:P(40,48,6,10),'middle back':E(50,38,7,5),'lower back':E(50,58,8,5),triceps:P(25,38,3.5,9),forearms:P(23,63,3.5,10),glutes:P(43,71,7,6),abductors:P(36,70,3,5),hamstrings:P(42,89,6,12),calves:P(41.5,109,4,8)};
+const RU={abdominals:'пресс',abductors:'отводящие мышцы бедра',adductors:'приводящие мышцы бедра',biceps:'бицепс',calves:'икры',chest:'грудь',forearms:'предплечья',glutes:'ягодицы',hamstrings:'бицепс бедра',lats:'широчайшие','lower back':'поясница','middle back':'середина спины',neck:'шея',quadriceps:'квадрицепс',shoulders:'плечи',traps:'трапеции',triceps:'трицепс'};
+const mapSvg=(p,q)=>{const g=(l,c,V)=>l.map(m=>V[m]?'<g class="'+c+'">'+V[m]+'</g>':'').join('');return BASE+g(q,'s',F)+g(p,'p',F)+'<g transform="translate(100)">'+BASE+g(q,'s',B)+g(p,'p',B)+'</g>'};
+
+const bodyMap=(p,q)=>{const n=document.createElementNS('http://www.w3.org/2000/svg','svg');n.setAttribute('viewBox','0 0 200 120');n.setAttribute('class','map');n.setAttribute('role','img');n.setAttribute('aria-label','Схема: какие мышцы работают');n.innerHTML=mapSvg(p,q);return n};
+const S=el('input',{type:'search',placeholder:'Поиск упражнения',className:'search',ariaLabel:'Поиск упражнения',oninput:e=>{ui.q=norm(e.target.value);ui.n=30;fill()}});
+const G=el('div',{className:'grid2'});
+function fill(){
+ const d=s.days[s.cur];
+ const all=DB.filter(x=>(ui.f==='Все'||x[0]===ui.f)&&norm(x[2]).includes(ui.q));
+ G.replaceChildren(...all.slice(0,ui.n).map(([c,id,n,p,q])=>{
+  const i=d.list.findIndex(e=>e.id===id);
+  const b=el('button',{textContent:i>=0?'✓ В программе':'+ Добавить',className:i>=0?'on':'',onclick:()=>{i>=0?d.list.splice(i,1):d.list.push({id,name:n,cat:c,sets:3,reps:10,kg:0,done:[]});save();fill()}});
+  return el('div',{className:'tile'},el('div',{className:'pair'},el('img',{src:IMG+id+'/0.jpg',loading:'lazy',alt:n+', начало движения'}),el('img',{src:IMG+id+'/1.jpg',loading:'lazy',alt:n+', конец движения'})),
+   el('div',{className:'info'},bodyMap(p,q),el('div',{},el('div',{className:'bar',textContent:c}),el('div',{className:'nm',textContent:n}),el('p',{className:'work',textContent:'Работают: '+p.concat(q).map(m=>RU[m]||m).join(', ')}),b)))}),
+  ...(all.length?[]:[el('p',{className:'mute',textContent:'Ничего не найдено. Попробуйте другое слово или категорию.'})]),
+  ...(all.length>ui.n?[el('button',{className:'more',textContent:'Показать ещё',onclick:()=>{ui.n+=30;fill()}})]:[]));
+}
+function vCat(){
+ S.value=ui.q;fill();
+ return[h1('Каталог','упражнений'),S,el('p',{className:'mute',textContent:'Добавлять в день:'}),chips('cur'),
+  el('div',{className:'chips'},...['Все',...CATS].map(c=>u(c,()=>{ui.f=c;ui.n=30},'chip'+(c===ui.f?' sel':'')))),G];
+}
+function vWk(){
+ const d=s.days[s.today];
+ const fin=()=>{T={ms:0,t0:0,run:false};d.list.forEach(x=>x.done=[])};
+ const tog=()=>{if(T.run){T.ms+=Date.now()-T.t0;T.run=false}else{T.t0=Date.now();T.run=true}};
+ return[h1('Тренировка','сегодня'),chips('today'),
+  el('button',{className:'ring',style:'--p:'+pct(),ariaLabel:'Старт или пауза таймера',onclick:()=>{tog();draw()}},el('span',{},el('b',{id:'tm',textContent:fmt(elapsed())}),el('i',{textContent:'тренировка'}),el('small',{textContent:T.run?'нажмите — пауза':elapsed()?'нажмите — продолжить':'нажмите, чтобы начать'}))),
+  el('div',{style:'text-align:center;margin-bottom:14px'},btn('Завершить тренировку',fin,'chip')),
+  ...(d.list.length?d.list.map(x=>el('article',{},el('img',{className:'thumb',src:IMG+x.id+'/0.jpg',alt:x.name,loading:'lazy'}),
+   el('div',{className:'body'},el('div',{className:'nm',textContent:x.name}),el('div',{className:'big',textContent:x.sets+' × '+x.reps+' · '+x.kg+' кг'}),
+   el('div',{className:'sets'},...Array.from({length:x.sets},(_,k)=>{const b=btn(x.done[k]?'✓':k+1,()=>x.done[k]=!x.done[k],x.done[k]?'done':'');b.ariaPressed=!!x.done[k];return b}))))):
+   [el('p',{className:'mute',textContent:'В этом дне пока пусто. Выберите упражнения в каталоге.'})]),
+  ...(d.notes?[el('p',{className:'note',textContent:d.notes})]:[])];
+}
+function vPr(){
+ const d=s.days[s.cur];
+ const field=(l,x,key,max,step)=>el('label',{},l,el('input',{type:'number',min:0,max,step,value:x[key],inputMode:'decimal',onchange:e=>{let v=Math.min(max,Math.max(0,+e.target.value||0));if(key!=='kg')v=Math.round(v);x[key]=v;save();draw()}}));
+ return[h1('Программа','моя'),
+  chips('cur',btn('+ День',()=>{s.days.push({name:'День '+(s.days.length+1),list:[],notes:''});s.cur=s.days.length-1},'chip main')),
+  el('input',{value:d.name,ariaLabel:'Название дня',onchange:e=>{d.name=e.target.value;save();draw()}}),
+  ...(d.list.length?[]:[el('p',{className:'mute',textContent:'Упражнений нет. Добавьте их в каталоге.'})]),
+  ...d.list.map((x,i)=>el('article',{style:'margin-top:10px'},el('img',{className:'thumb',src:IMG+x.id+'/0.jpg',alt:x.name,loading:'lazy'}),
+   el('div',{className:'body'},el('div',{className:'nm',textContent:x.name}),sure('Убрать из программы',()=>d.list.splice(i,1))),
+   el('div',{className:'grid3'},field('Подходы',x,'sets',20,1),field('Повторения',x,'reps',200,1),field('Вес, кг',x,'kg',999,0.5)))),
+  el('label',{style:'color:#fff;margin-top:14px'},'Заметки',el('textarea',{value:d.notes,placeholder:'Например: отдых 2 минуты, техника, самочувствие',onchange:e=>{d.notes=e.target.value;save()}})),
+  ...(s.days.length>1?[sure('Удалить день',()=>{s.days.splice(s.cur,1);s.cur=0;s.today=0})]:[])];
+}
+function draw(){
+ view.replaceChildren(...({cat:vCat,wk:vWk,pr:vPr})[ui.tab]());
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===ui.tab));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ui.tab=b.dataset.t;draw();scrollTo(0,0)});
+load();
+</script>
+</body>
+</html>
